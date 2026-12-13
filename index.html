@@ -65,7 +65,7 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <div class="last-updated">Effective Date: November 14, 2026 | Last Updated: November 27, 2026</div>
+        <div class="last-updated">Effective Date: November 14, 2026 | Last Updated: December 13, 2026</div>
 
         <p>This Privacy Policy describes how <strong>Kip Live Caption</strong> ("we", "us", or "our") collects, uses, and safeguards information when you use our mobile and Android TV application.</p>
 
@@ -82,12 +82,18 @@
             <li><strong>Device Capabilities & Settings:</strong> User preferences such as selected languages, font size, opacity, and audio input modes are stored locally on your device via Android SharedPreferences.</li>
         </ul>
 
-        <h2>2. Third-Party AI & Translation Services</h2>
-        <p>Kip Live Caption integrates with third-party Speech-to-Text and translation providers chosen by the user (such as Google Gemini, Groq, Deepgram, and OpenRouter):</p>
+        <h2>2. Third-Party AI &amp; Translation Services (BYOK)</h2>
+        <p>Kip Live Caption operates on a <strong>Bring Your Own Key (BYOK)</strong> model and integrates with official third-party Speech-to-Text and Translation/LLM providers chosen by the user (<strong>Deepgram</strong>, <strong>Speechmatics</strong>, <strong>Groq</strong>, and <strong>OpenRouter</strong>):</p>
         <ul>
-            <li>When you use cloud-based STT or LLM translation providers, transient audio or text prompts are transmitted over secure encrypted connections (HTTPS/TLS) directly to the respective provider's official API endpoint.</li>
-            <li>If you provide your own API keys ("Bring Your Own Key"), your keys are stored securely on your local device only (or transferred directly to your own Android TV over local Wi-Fi if you initiate Companion Sync) and are never transmitted to us.</li>
-            <li>Data processing by third-party AI providers is governed by their respective privacy policies and developer terms of service.</li>
+            <li>When you use cloud-based STT or LLM translation providers, transient audio or text prompts are transmitted over secure encrypted connections (HTTPS/TLS or WSS) directly to the respective provider's official API endpoint.</li>
+            <li>Your API keys are encrypted locally on your device using <strong>AndroidKeyStore (AES-GCM)</strong>, are excluded from Android cloud backups and device transfers, and are never transmitted to our servers (keys are only transferred directly to your own Android TV over local Wi-Fi if you initiate Companion Sync).</li>
+            <li>All API usage, quotas, rate limits, billing charges, and compliance with each provider's Terms of Service (including age requirements of 18+ where applicable, regional rules, and model-specific terms) are solely the responsibility of the API key owner. Kip Live Caption is an independent client application and is not affiliated with or endorsed by any third-party AI provider.</li>
+            <li>Data processing by third-party AI providers is governed by their respective official policies:
+                <a href="https://deepgram.com/privacy" target="_blank" rel="noopener">Deepgram Privacy</a>,
+                <a href="https://www.speechmatics.com/privacy-policy" target="_blank" rel="noopener">Speechmatics Privacy</a>,
+                <a href="https://groq.com/privacy-policy" target="_blank" rel="noopener">Groq Privacy</a>, and
+                <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener">OpenRouter Privacy</a>.
+            </li>
         </ul>
 
         <h2>3. Advertisements (Google AdMob)</h2>
@@ -107,11 +113,11 @@
             <li><strong>INTERNET:</strong> Required for cloud AI speech-to-text models, online translation, local TV Companion Sync sockets, and AdMob advertisements.</li>
         </ul>
 
-        <h2>5. Data Retention & Deletion</h2>
-        <p>We do not store your audio data or transcripts on any remote server. Everything is ephemeral and discarded in real-time. You can clear your locally saved preferences and API keys at any time by clearing application data in Android Settings or uninstalling the app.</p>
+        <h2>5. Data Retention &amp; Deletion</h2>
+        <p>We do not store your audio data or transcripts on any remote server. Everything is ephemeral and discarded in real-time. Locally stored preferences and encrypted API keys are excluded from Android cloud backup and device-to-device transfer (<code>allowBackup="false"</code>), and you can delete them at any time by clearing application data in Android Settings or uninstalling the app.</p>
 
-        <h2>6. Children's Privacy</h2>
-        <p>Kip Live Caption is a general audience utility application and does not knowingly collect personal identifiable information from children under 13.</p>
+        <h2>6. Age Requirement &amp; Children's Privacy</h2>
+        <p>Because third-party AI API providers require users to be of legal age to hold developer API keys, Kip Live Caption is intended for users aged <strong>18 and older</strong> and is not directed at children or minors under 18. We do not knowingly collect personally identifiable information from anyone under 18.</p>
 
         <h2>7. Changes to This Privacy Policy</h2>
         <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.</p>
